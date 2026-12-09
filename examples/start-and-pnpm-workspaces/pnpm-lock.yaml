@@ -11,8 +11,8 @@ importers:
   packages/workspace-1:
     devDependencies:
       cypress:
-        specifier: 16.5.0
-        version: 16.5.0
+        specifier: 16.5.1
+        version: 16.5.1
       serve:
         specifier: ^14.2.8
         version: 14.2.8(supports-color@8.1.1)
@@ -20,8 +20,8 @@ importers:
   packages/workspace-2:
     devDependencies:
       cypress:
-        specifier: 16.5.0
-        version: 16.5.0
+        specifier: 16.5.1
+        version: 16.5.1
       serve:
         specifier: ^14.2.8
         version: 14.2.8(supports-color@8.1.1)
@@ -238,8 +238,8 @@ packages:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
     engines: {node: '>= 8'}
 
-  cypress@16.5.0:
-    resolution: {integrity: sha512-Xteueb/7sei1XpovPoCgvCV1l8gcPFYeAjcjKLCVUttwniyI+5fsGgUGF3APyN5lmZ8WMcGue8mWVI5PuTYOAg==}
+  cypress@16.5.1:
+    resolution: {integrity: sha512-zKJQmgiF8ADn6i9kzgv2RaJqUr26JIEWNk/MwcPXE9Wnv1Ekq43oTvT/FGnrcEBCgez5Y+GGDzmvdUpZWiJ2xg==}
     engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
 
@@ -1065,7 +1065,7 @@ snapshots:
       shebang-command: 2.0.0
       which: 2.0.2
 
-  cypress@16.5.0:
+  cypress@16.5.1:
     dependencies:
       '@cypress/request': 4.0.1
       '@cypress/xvfb': 1.2.4(supports-color@8.1.1)
