@@ -51,6 +51,8 @@ The following examples demonstrate the actions' functions.
 - Set Cypress [config values](#config)
 - Use specific [config file](#config-file)
 - Run tests in [parallel](#parallel)
+- Run specs across local [workers](#workers)
+- [Shard](#shard) specs across jobs without Cypress Cloud
 - Combine [Component and E2E](#component-and-e2e-testing) testing
 - [Build app](#build-app) before running the tests
 - [Start server](#start-server) before running the tests
@@ -834,6 +836,59 @@ since there is currently no workaround for the deployment mismatch issue.
 On macOS the problem can also occur when there is an upgrade to the macOS version.
 
 [![recording example](https://github.com/cypress-io/github-action/actions/workflows/example-recording.yml/badge.svg)](.github/workflows/example-recording.yml)
+
+### Workers
+
+**Note:** requires Cypress 16.6.0 or later.
+
+Use `workers` to run specs across this many Cypress processes on the same runner. The results of all workers are combined into a single run result.
+
+```yml
+name: Cypress workers
+on: push
+jobs:
+  cypress-run:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Cypress run
+        uses: cypress-io/github-action@v7
+        with:
+          workers: 2
+```
+
+Each worker launches its own browser, so choose a number of workers that the runner has enough CPU and memory for.
+
+### Shard
+
+**Note:** requires Cypress 16.6.0 or later.
+
+Use `shard` to split specs across multiple jobs without [Cypress Cloud](https://on.cypress.io/cloud-introduction). The value has the form `<index>/<total>`, where `index` is 1-based. For example, `2/4` runs the second of four shares. Specs are sorted by path and assigned to shards round-robin, so each job runs a deterministic share. A shard that receives no specs passes.
+
+`shard` can't be combined with `record`. To record parallel runs to Cypress Cloud, use [`parallel`](#parallel) instead.
+
+The following example uses a job matrix to run four shards, each of which also runs its share across two [workers](#workers):
+
+```yml
+name: Cypress shards
+on: push
+jobs:
+  cypress-run:
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Cypress run
+        uses: cypress-io/github-action@v7
+        with:
+          shard: ${{ matrix.shard }}/4
+          workers: 2 # optional
+```
 
 ### Component and E2E Testing
 
@@ -1670,8 +1725,10 @@ jobs:
 | `--project`, `-P`              | [`project`](#project)                                       | Path to a specific project                                                                           |
 | `--quiet`, `-q`                | [`quiet`](#quiet-flag)                                      | Reduce output to `stdout`                                                                            |
 | `--record`                     | [`record`](#record-test-results-on-cypress-cloud)           | Record the test run to Cypress Cloud                                                                 |
+| `--shard`                      | [`shard`](#shard)                                           | Run one share of the specs, such as `2/4`                                                            |
 | `--spec`, `-s`                 | [`spec`](#specs)                                            | Specify the spec files to run                                                                        |
 | `--tag`, `-t`                  | [`tag`](#tag-recordings)                                    | Identify a run with a tag or tags                                                                    |
+| `--workers`                    | [`workers`](#workers)                                       | Run specs across this many local Cypress processes                                                   |
 
 There is no equivalent action parameter for the CLI options `help`, `key`, `--no-exit`, `--no-runner-ui`, `port`, `reporter`, `reporter-options` or `runner-ui`. See the section [Record test results on Cypress Cloud](#record-test-results-on-cypress-cloud) for information on passing a Cypress Cloud record key to the action.
 
