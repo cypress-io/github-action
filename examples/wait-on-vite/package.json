@@ -11,7 +11,7 @@
   },
   "private": true,
   "devDependencies": {
-    "cypress": "16.5.1",
+    "cypress": "16.6.0",
     "vite": "^8.4.2"
   },
   "allowScripts": {
