@@ -33,6 +33,9 @@ jobs:
         with:
           version: 12
 
+      - name: Check pnpm version
+        run: pnpm --version
+
         # See https://github.com/actions/setup-node
       - name: Install Node.js
         uses: actions/setup-node@v7
