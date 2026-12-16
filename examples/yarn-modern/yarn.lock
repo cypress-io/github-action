@@ -378,9 +378,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cypress@npm:16.5.1":
-  version: 16.5.1
-  resolution: "cypress@npm:16.5.1"
+"cypress@npm:16.6.0":
+  version: 16.6.0
+  resolution: "cypress@npm:16.6.0"
   dependencies:
     "@cypress/request": "npm:^4.0.0"
     "@cypress/xvfb": "npm:^1.2.4"
@@ -422,7 +422,7 @@ __metadata:
     yauzl: "npm:^3.3.1"
   bin:
     cypress: bin/cypress
-  checksum: 10c0/cb9d99aafd07d4ed7905ebb704fb6bbf461755381f7eb88f7d6b699e772c7d17cab0687bf3c14c26219043a8a773ce014641d250529cd2b5e51d55ca681f09db
+  checksum: 10c0/2e94664315b9d0d563acb50912feecd5936eece5ed1c85c967b9819a552662eeaf4c2fb6940d76a265591a6bb8ada1cd5c179121296dbdbdcbf33708e8211faa
   languageName: node
   linkType: hard
 
@@ -574,7 +574,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "example-yarn-modern@workspace:."
   dependencies:
-    cypress: "npm:16.5.1"
+    cypress: "npm:16.6.0"
   languageName: unknown
   linkType: soft
 
