@@ -56,9 +56,9 @@ The following examples demonstrate the actions' functions.
 - [Start server](#start-server) before running the tests
 - [Start multiple servers](#start-multiple-servers) before running the tests
 - [Wait for server](#wait-on) to respond before running the tests
-- Use [custom install command](#custom-install-command)
-- Use [command prefix](#command-prefix)
-- Use [custom test command](#custom-test-command)
+- [Use custom install command](#custom-install-command)
+- [Use command prefix](#command-prefix)
+- [Use custom test command](#custom-test-command)
 - Pass [custom build id](#custom-build-id) when recording to Cypress Cloud
 - Generate a [robust custom build id](#robust-custom-build-id) to allow re-running the workflow
 - Use different [working-directory](#working-directory)
@@ -816,7 +816,9 @@ where it splits the specs amongst the machines.
 See the [Cypress Cloud Smart Orchestration](https://docs.cypress.io/cloud/features/smart-orchestration/overview/) guide
 for a detailed explanation.
 
-Cypress Cloud natively supports re-run optimization for parallel workflows on GitHub Actions, automatically handling re-runs of failed tests and specs without requiring manual configuration workarounds.
+Cypress Cloud natively supports re-run optimization for parallel workflows on GitHub Actions (refer to [Cypress Cloud CI Provider Support](https://docs.cypress.io/cloud/features/smart-orchestration/rerun-optimization#CI-provider-support)), automatically handling re-runs of failed tests and specs without requiring manual configuration workarounds. Note that this smart rerun optimization feature requires a **Cypress Cloud Business or Enterprise Plan** subscription.
+
+If your organization does not have a Cypress Cloud Business or Enterprise Plan subscription, using GitHub Actions [Re-run failed jobs](https://docs.github.com/en/actions/managing-workflow-runs/re-running-workflows-and-jobs#about-re-running-workflows-and-jobs) with parallel recording will re-run **all** Cypress tests load-balanced over the containers with failed jobs rather than only the previously failed tests.
 
 During staged rollout of a new [GitHub-hosted runner image](https://github.com/actions/runner-images#readme) version,
 GitHub may provide a mixture of current and new image versions used by the job matrix.
@@ -1207,8 +1209,7 @@ In this case you can first install the dependencies for the application (`npm ci
 
 ```yml
 name: E2E
-on: push
-jobs:
+on: push\jobs:
   test:
     runs-on: ubuntu-26.04
     steps:
