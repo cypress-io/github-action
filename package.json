@@ -56,7 +56,7 @@
     "@eslint/js": "10.0.1",
     "@stylistic/eslint-plugin": "5.10.0",
     "@types/node": "26.6.12",
-    "@vercel/ncc": "0.45.0",
+    "@vercel/ncc": "0.45.1",
     "eslint": "10.13.0",
     "eslint-plugin-cypress": "7.0.2",
     "globals": "17.13.0",
