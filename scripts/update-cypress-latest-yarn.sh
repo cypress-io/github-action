@@ -4,9 +4,8 @@ set -e # fail on error
 if ! command -v corepack &> /dev/null
 then
     echo **corepack is required and not installed**
-    echo Refer to Yarn Modern installation instructions
-    echo https://yarnpkg.com/getting-started/install
-    echo https://yarnpkg.com/corepack
+    echo execute the following command:
+    echo npm install corepack@latest -g
     echo
 exit 1 # failure
 else
