@@ -5,8 +5,8 @@ if ! command -v corepack &> /dev/null
 then
     echo **corepack is required and not installed**
     echo Refer to Yarn Modern installation instructions
-    echo https://yarnpkg.com/getting-started/install
-    echo https://yarnpkg.com/corepack
+    echo https://v4.yarnpkg.com/getting-started/install
+    echo https://v4.yarnpkg.com/corepack
     echo
 exit 1 # failure
 else
