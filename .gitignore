@@ -13,7 +13,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # For Yarn Classic and Yarn Modern without Zero-Installs
-# see https://yarnpkg.com/getting-started/qa/#which-files-should-be-gitignored
+# see https://v4.yarnpkg.com/getting-started/qa/#which-files-should-be-gitignored
 
 examples/**/.pnp.*
 examples/**/.yarn/*
