@@ -14,7 +14,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Enable Corepack # see https://yarnpkg.com/getting-started/install
+      - name: Enable Corepack # see https://v4.yarnpkg.com/getting-started/install
         run: |
           npm install -g corepack
           corepack enable yarn
@@ -32,6 +32,6 @@ jobs:
         uses: ./ # if copying, replace with cypress-io/github-action@v7
         with:
           working-directory: examples/yarn-modern-pnp
-          # https://yarnpkg.com/cli/install
+          # https://v4.yarnpkg.com/cli/install
           install-command: yarn install
           command: yarn run --binaries-only cypress run
