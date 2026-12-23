@@ -9,6 +9,6 @@
   "private": true,
   "packageManager": "yarn@4.19.0",
   "devDependencies": {
-    "cypress": "16.6.0"
+    "cypress": "16.7.0"
   }
 }
