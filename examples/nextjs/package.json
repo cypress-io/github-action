@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "cypress": "16.6.0",
+    "cypress": "16.7.0",
     "tailwindcss": "^4.3.5"
   },
   "allowScripts": {
