@@ -58,12 +58,18 @@ inputs:
   # reporter: # not used
   # reporterOptions: # not used
   # runnerUi: # not used
+  shard:
+    description: 'Runs one share of the specs, given as <index>/<total> such as 2/4 (1-based) (requires Cypress 16.6.0 or later)'
+    required: false
   # slowTestThreshold # not used
   spec:
     description: 'Provide specific specs to run'
     required: false
   tag:
     description: 'Tag setting for tests'
+    required: false
+  workers:
+    description: 'Runs specs across this many local Cypress processes on the runner (requires Cypress 16.6.0 or later)'
     required: false
   #
   # inputs used internally by action, not passed to Cypress Module API

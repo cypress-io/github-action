@@ -667,6 +667,16 @@ const runTestsUsingCommandLine = async () => {
     cmd.push('--auto-cancel-after-failures')
     cmd.push(quoteArgument(autoCancelAfterFailures))
   }
+  const workers = core.getInput('workers')
+  if (workers) {
+    cmd.push('--workers')
+    cmd.push(quoteArgument(workers))
+  }
+  const shard = core.getInput('shard')
+  if (shard) {
+    cmd.push('--shard')
+    cmd.push(quoteArgument(shard))
+  }
 
   if (parallel || group) {
     let buildIdVar = null
@@ -748,8 +758,10 @@ const commandIgnoredStringInputs = [
   'expose',
   'group',
   'project',
+  'shard',
   'spec',
   'tag',
+  'workers',
   'command-prefix',
   'summary-title'
 ]
@@ -861,6 +873,14 @@ const runTests = async () => {
     cypressOptions.autoCancelAfterFailures = core.getInput(
       'auto-cancel-after-failures'
     )
+  }
+
+  if (core.getInput('workers')) {
+    cypressOptions.workers = Number(core.getInput('workers'))
+  }
+
+  if (core.getInput('shard')) {
+    cypressOptions.shard = core.getInput('shard')
   }
 
   if (core.getInput('env')) {
